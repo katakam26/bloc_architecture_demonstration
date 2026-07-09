@@ -1,0 +1,45 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ / Android Studio
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+pubspec.lock
+
+# Symbolication & obfuscation
+app.*.symbols
+app.*.map.json
+
+# Generated platform folders (regenerate locally with `flutter create .`)
+# We intentionally do NOT commit these so the repo stays focused on
+# architecture. See README "Running the app".
+/android/
+/ios/
+/linux/
+/macos/
+/windows/
+/web/

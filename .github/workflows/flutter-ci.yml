@@ -1,0 +1,29 @@
+name: Flutter CI
+
+# Runs static analysis and the Bloc unit tests on every push / PR.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      # Regenerate the platform folders that this repo intentionally omits,
+      # then fetch packages.
+      - run: flutter create .
+      - run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test

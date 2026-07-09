@@ -1,0 +1,49 @@
+name: bloc_architecture_demonstration
+description: >-
+  A teaching-focused Flutter application that demonstrates the BLoC
+  (Business Logic Component) architecture end to end: Events, States, Blocs,
+  Cubits, Repositories, Data Sources and the reactive UI that ties them together.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The Flutter bindings for the BLoC library. Gives us BlocProvider,
+  # BlocBuilder, BlocListener, BlocConsumer, RepositoryProvider, context.read, etc.
+  flutter_bloc: ^8.1.6
+
+  # The pure-Dart core of BLoC (Bloc, Cubit, BlocObserver). flutter_bloc
+  # re-exports it, but we depend on it explicitly because we reference
+  # BlocObserver directly in lib/core/observer.
+  bloc: ^8.1.4
+
+  # Value-equality for Events and States. Without it every `new state`
+  # would be a different object and the UI would rebuild needlessly (or,
+  # worse, not rebuild at all when comparisons are wrong).
+  equatable: ^2.0.5
+
+  # A tiny HTTP client used by the "posts" feature to talk to a real REST API.
+  http: ^1.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Purpose-built helpers for unit-testing Blocs and Cubits.
+  bloc_test: ^9.1.7
+
+  # Mocking library (null-safe, no code-gen) used to fake the repository
+  # layer inside bloc tests.
+  mocktail: ^1.0.4
+
+  # The standard Flutter lint rule set.
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
